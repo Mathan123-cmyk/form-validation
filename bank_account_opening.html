@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Account Opening</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#fff; margin:0; padding:20px; }
+    .container { max-width:600px; margin:auto; padding:20px; border:1px solid #ccc; border-radius:8px; }
+    h2 { text-align:center; color:#004a99; }
+    label { display:block; margin-top:10px; font-weight:bold; }
+    input, select { width:100%; padding:8px; margin-top:4px; }
+    .terms { margin-top:12px; }
+    button { margin-top:15px; padding:10px; width:100%; background:#004a99; color:#fff; border:none; }
+    .error { color:red; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Bank Account Opening Form</h2>
+    <form id="bankForm" novalidate>
+      <label>Full Name</label>
+      <input type="text" id="fullname" required>
+      <span class="error" id="nameError"></span>
+
+      <label>Email (KPRIET only)</label>
+      <input type="email" id="email" required>
+      <span class="error" id="emailError"></span>
+
+      <label>Phone Number</label>
+      <input type="text" id="phone" required>
+      <span class="error" id="phoneError"></span>
+
+      <label>PIN Code</label>
+      <input type="text" id="pincode" required>
+      <span class="error" id="pinError"></span>
+
+      <label>Date of Birth</label>
+      <input type="date" id="dob" required>
+      <span class="error" id="dobError"></span>
+
+      <label>Password</label>
+      <input type="password" id="password" required>
+      <span class="error" id="passError"></span>
+
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" required>
+      <span class="error" id="confirmError"></span>
+
+      <label>Gender</label>
+      <select id="gender" required>
+        <option value="">-- Select --</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+      <span class="error" id="genderError"></span>
+
+      <div class="terms">
+        <input type="checkbox" id="terms"> I accept Terms & Conditions
+      </div>
+      <span class="error" id="termsError"></span>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("bankForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      let valid = true;
+
+      // Name
+      let name = fullname.value.trim();
+      if(!/^[A-Za-z ]{4,}$/.test(name)){
+        nameError.textContent="Min 4 letters, alphabets only."; valid=false;
+      } else nameError.textContent="";
+
+      // Email
+      if(!/^[a-zA-Z0-9._%+-]+@kpriet\.ac\.in$/.test(email.value.trim())){
+        emailError.textContent="Use valid KPRIET email."; valid=false;
+      } else emailError.textContent="";
+
+      // Phone
+      if(!/^(\+91[- ]?)?[0-9]{10}$/.test(phone.value.trim())){
+        phoneError.textContent="Enter valid 10-digit phone."; valid=false;
+      } else phoneError.textContent="";
+
+      // PIN
+      if(!/^[0-9]{6}$/.test(pincode.value.trim())){
+        pinError.textContent="PIN must be 6 digits."; valid=false;
+      } else pinError.textContent="";
+
+      // DOB - Age ≥18
+      let dob = new Date(document.getElementById("dob").value);
+      if(isNaN(dob)){
+        dobError.textContent="Select a valid date."; valid=false;
+      } else {
+        let age = new Date().getFullYear()-dob.getFullYear();
+        if(age<18){ dobError.textContent="Must be 18+."; valid=false; }
+        else dobError.textContent="";
+      }
+
+      // Password
+      if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/.test(password.value)){
+        passError.textContent="Weak password (need upper, lower, digit, special)."; valid=false;
+      } else passError.textContent="";
+
+      // Confirm Password
+      if(confirmPassword.value!==password.value || confirmPassword.value===""){
+        confirmError.textContent="Passwords do not match."; valid=false;
+      } else confirmError.textContent="";
+
+      // Gender
+      if(gender.value===""){ genderError.textContent="Select gender."; valid=false; }
+      else genderError.textContent="";
+
+      // Terms
+      if(!terms.checked){ termsError.textContent="Accept Terms first."; valid=false; }
+      else termsError.textContent="";
+
+      if(valid){ alert("✅ Bank Account Created Successfully!"); this.reset(); }
+    });
+  </script>
+</body>
+</html>
